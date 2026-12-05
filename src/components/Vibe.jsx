@@ -1,0 +1,54 @@
+import { motion } from 'framer-motion'
+import { useInView } from 'framer-motion'
+import { useRef } from 'react'
+import SectionLabel from './SectionLabel'
+
+const vibes = [
+  { emoji: '🍺', title: 'Pub Crawls',          desc: 'We know the best spots in the city. Join our crew on weekly bar nights and make friends from every corner of the world.' },
+  { emoji: '🍳', title: 'Communal Dinners',     desc: 'Travelers cook, everyone eats. Some of the best nights start in our kitchen with nothing but good food and good company.' },
+  { emoji: '🌅', title: 'Outdoor Adventures',   desc: 'From sunrise hikes to city bike rides — we organize outdoor activities so you can explore beyond the tourist trail.' },
+  { emoji: '🎵', title: 'Live Music Nights',    desc: 'Local artists, our rooftop terrace, and a crowd from every continent. The vibe here is impossible to replicate.' },
+  { emoji: '🎲', title: 'Game Nights',          desc: 'Board games, cards, ping pong — no Wi-Fi needed. The kind of fun that makes you forget your phone exists.' },
+  { emoji: '🏙️', title: 'Free Walking Tours',  desc: 'Our local staff share the stories the guidebooks don\'t tell. The best way to understand a city is through its people.' },
+]
+
+export default function Vibe() {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-60px' })
+
+  return (
+    <section
+      id="vibe"
+      className="py-24 px-6 text-white text-center"
+      style={{ background: 'linear-gradient(135deg, #E94087 0%, #EC6B37 100%)' }}
+      ref={ref}
+    >
+      <div className="max-w-5xl mx-auto">
+        <SectionLabel color="bg-white text-pink">The Social Experience</SectionLabel>
+        <h2 className="font-nunito font-black text-4xl md:text-5xl text-white mt-1 mb-3">
+          Life at ¿Qué Pasa?
+        </h2>
+        <p className="text-white/80 text-lg max-w-lg mx-auto mb-14">
+          Every day is different. Here's the kind of things that happen when the right people end up in the same place.
+        </p>
+
+        <div className="grid md:grid-cols-3 gap-5 text-left">
+          {vibes.map((v, i) => (
+            <motion.div
+              key={v.title}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="rounded-2xl p-7 border border-white/20 backdrop-blur-sm hover:bg-white/20 transition-colors cursor-default"
+              style={{ background: 'rgba(255,255,255,0.12)' }}
+            >
+              <span className="text-3xl mb-3 block">{v.emoji}</span>
+              <h3 className="font-black text-lg mb-2">{v.title}</h3>
+              <p className="text-white/80 text-sm leading-relaxed">{v.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
