@@ -89,7 +89,7 @@ export default function Footer() {
       <div className="max-w-5xl mx-auto border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-gray-500 text-sm">
         <span>© 2025 ¿Qué Pasa? Social Hostel. All rights reserved.</span>
         <span>
-          Designed &amp; developed with ❤️ by{' '}
+          Designed &amp; developed by{' '}
           <a
             href="https://www.alejandrocerondev.com/"
             target="_blank"
