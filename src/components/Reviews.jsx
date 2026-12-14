@@ -13,13 +13,15 @@ function LiveReviews() {
 
   useEffect(() => {
     const box = ref.current
-    if (!TRUSTINDEX_WIDGET_ID || !box) return
+    // Insert the loader only once: the widget replaces the script with its own
+    // markup, and removing it (e.g. React StrictMode's double mount) breaks it.
+    if (!TRUSTINDEX_WIDGET_ID || !box || box.dataset.loaded) return
+    box.dataset.loaded = 'true'
     const script = document.createElement('script')
     script.src = `https://cdn.trustindex.io/loader.js?${TRUSTINDEX_WIDGET_ID}`
     script.defer = true
     script.async = true
     box.appendChild(script)
-    return () => { box.innerHTML = '' }
   }, [])
 
   if (!TRUSTINDEX_WIDGET_ID) return null
