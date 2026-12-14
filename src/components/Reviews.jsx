@@ -1,7 +1,30 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import SectionLabel from './SectionLabel'
+
+// Live Google reviews via Trustindex (free). Paste the widget ID from
+// Trustindex's install code here: <script src="https://cdn.trustindex.io/loader.js?THIS_PART">
+// While it is empty, nothing is shown below the rating cards.
+const TRUSTINDEX_WIDGET_ID = ''
+
+function LiveReviews() {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const box = ref.current
+    if (!TRUSTINDEX_WIDGET_ID || !box) return
+    const script = document.createElement('script')
+    script.src = `https://cdn.trustindex.io/loader.js?${TRUSTINDEX_WIDGET_ID}`
+    script.defer = true
+    script.async = true
+    box.appendChild(script)
+    return () => { box.innerHTML = '' }
+  }, [])
+
+  if (!TRUSTINDEX_WIDGET_ID) return null
+  return <div ref={ref} className="mt-14" />
+}
 
 const ratings = [
   {
@@ -64,6 +87,8 @@ export default function Reviews() {
             </motion.a>
           ))}
         </div>
+
+        <LiveReviews />
       </div>
     </section>
   )
