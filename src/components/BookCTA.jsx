@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
 
 const platforms = [
-  { name: 'Hostelworld', emoji: '🌐', detail: '⭐ 9.9 rating',             cta: 'Book now →',  accent: '#E94087', href: 'https://www.hostelworld.com' },
+  { name: 'Hostelworld', emoji: '🌐', detail: '⭐ 9.9 rating',             cta: 'Book now →',  accent: '#E94087', href: 'https://www.hostelworld.com/pwa/hosteldetails.php/Qu-Pasa-Hostel/Panglao-Island/333889' },
   { name: 'WhatsApp',    emoji: '💬', detail: '+63 955 506 5006',          cta: 'Message us →', accent: '#5CBEBD', href: 'https://wa.me/639555065006' },
   { name: 'Email',       emoji: '✉️', detail: 'quepasa.hostel@gmail.com', cta: 'Write us →',   accent: '#EC6B37', href: 'mailto:quepasa.hostel@gmail.com' },
 ]

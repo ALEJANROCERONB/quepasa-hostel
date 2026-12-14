@@ -11,7 +11,7 @@ const ratings = [
     scale: '/ 10',
     label: 'Superb',
     cta: 'Read reviews on Hostelworld →',
-    href: 'https://www.hostelworld.com',
+    href: 'https://www.hostelworld.com/pwa/hosteldetails.php/Qu-Pasa-Hostel/Panglao-Island/333889',
     accent: '#E94087',
   },
   {
