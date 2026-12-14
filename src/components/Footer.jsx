@@ -25,7 +25,7 @@ const cols = [
       { label: 'Tel: +63 955 506 5006',      href: 'tel:+639555065006' },
       { label: 'WhatsApp: +63 955 506 5006', href: 'https://wa.me/639555065006', external: true },
       { label: 'quepasa.hostel@gmail.com',   href: 'mailto:quepasa.hostel@gmail.com' },
-      { label: 'Bohol, Philippines',         href: '#location' },
+      { label: 'Danao, Panglao, Bohol',      href: '#location' },
     ],
   },
 ]

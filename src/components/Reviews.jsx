@@ -3,10 +3,27 @@ import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
 
-const reviews = [
-  { text: '"The best hostel I have ever stayed at. The staff is incredible, the activities are amazing and I met my best travel friends here. I would come back a thousand times!"', author: 'Sarah K.', country: '🇦🇺 Australia', accent: '#E94087' },
-  { text: '"I came for 2 nights and stayed 10 days. The vibe is unique, beds are comfortable, the rooftop is incredible. If you want to meet people, this is the place."',          author: 'Marco R.', country: '🇮🇹 Italy',     accent: '#5CBEBD' },
-  { text: '"As a digital nomad, the fast WiFi and the quiet-by-day, social-by-night atmosphere is perfect. It\'s become my home base in the city whenever I pass through."',       author: 'Priya M.', country: '🇮🇳 India',     accent: '#C3D42C' },
+const ratings = [
+  {
+    platform: 'Hostelworld',
+    emoji: '🌐',
+    score: '9.9',
+    scale: '/ 10',
+    label: 'Superb',
+    cta: 'Read reviews on Hostelworld →',
+    href: 'https://www.hostelworld.com',
+    accent: '#E94087',
+  },
+  {
+    platform: 'Google Maps',
+    emoji: '📍',
+    score: '5.0',
+    scale: '/ 5',
+    label: '⭐⭐⭐⭐⭐',
+    cta: 'Read reviews on Google →',
+    href: 'https://www.google.com/maps/search/?api=1&query=Qu%C3%A9+Pasa+Hostel&query_place_id=ChIJhS6WnSWtqzMR9vZkj5Hw1FQ',
+    accent: '#5CBEBD',
+  },
 ]
 
 export default function Reviews() {
@@ -18,27 +35,33 @@ export default function Reviews() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-14">
           <SectionLabel>Reviews</SectionLabel>
-          <h2 className="font-nunito font-black text-4xl md:text-5xl mb-2">What travelers say</h2>
-          <p className="text-gray-400 font-semibold">⭐ 9.9 on Hostelworld · ⭐ 5.0 on Google Maps</p>
+          <h2 className="font-nunito font-black text-4xl md:text-5xl mb-2">Loved by travelers</h2>
+          <p className="text-gray-400 font-semibold">Don't take our word for it — see what our guests say.</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {reviews.map((r, i) => (
-            <motion.div
-              key={r.author}
+        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          {ratings.map((r, i) => (
+            <motion.a
+              key={r.platform}
+              href={r.href}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="bg-gray-50 rounded-2xl p-7 border-l-4"
+              whileHover={{ y: -6 }}
+              className="bg-gray-50 rounded-2xl p-8 border-l-4 flex flex-col items-center text-center gap-2 hover:shadow-xl transition-shadow"
               style={{ borderColor: r.accent }}
             >
-              <div className="text-yellow text-lg mb-3">⭐⭐⭐⭐⭐</div>
-              <p className="text-gray-600 text-sm leading-relaxed italic mb-5">{r.text}</p>
-              <div>
-                <p className="font-extrabold text-sm">{r.author}</p>
-                <p className="text-gray-400 text-xs">{r.country}</p>
-              </div>
-            </motion.div>
+              <span className="text-4xl">{r.emoji}</span>
+              <span className="font-black text-lg">{r.platform}</span>
+              <span className="font-nunito font-black text-6xl leading-none" style={{ color: r.accent }}>
+                {r.score}
+                <span className="text-gray-300 text-2xl ml-1">{r.scale}</span>
+              </span>
+              <span className="font-extrabold text-gray-500">{r.label}</span>
+              <span className="mt-2 text-sm font-bold text-gray-700">{r.cta}</span>
+            </motion.a>
           ))}
         </div>
       </div>
