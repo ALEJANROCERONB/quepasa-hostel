@@ -3,11 +3,22 @@ import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
 
+const link = 'font-bold text-gray-700 hover:text-pink transition-colors'
+
 const info = [
-  { icon: '📍', bg: 'rgba(1,68,175,0.1)',    title: 'Address',           text: "Traveler's Street #42, Historic Downtown" },
-  { icon: '🚇', bg: 'rgba(92,190,189,0.1)',  title: 'Getting here',      text: '2 min walk to the metro. 15 min from the airport by bus.' },
-  { icon: '🕐', bg: 'rgba(195,212,44,0.1)', title: 'Check-in / Out',    text: 'Check-in: 2pm · Check-out: 11am · Reception 24/7' },
-  { icon: '📞', bg: 'rgba(233,64,135,0.1)', title: 'Contact',           text: '+1 (555) 000-0000 · hello@quepasahostel.com' },
+  { icon: '📍', bg: 'rgba(1,68,175,0.1)',   title: 'Address',        text: 'Bohol, Philippines' },
+  { icon: '🛺', bg: 'rgba(92,190,189,0.1)', title: 'Getting here',   text: '15 min to the airport by bus or tuktuk · 4 min ride to the town center' },
+  { icon: '🕐', bg: 'rgba(195,212,44,0.1)', title: 'Check-in / Out', text: 'Check-in: 2pm · Check-out: 12pm · Late/early check-in available · Free luggage deposit' },
+  {
+    icon: '📞', bg: 'rgba(233,64,135,0.1)', title: 'Contact',
+    text: (
+      <>
+        Tel: <a className={link} href="tel:+639555065006">+63 955 506 5006</a><br />
+        WhatsApp: <a className={link} href="https://wa.me/639555065006" target="_blank" rel="noopener noreferrer">+63 955 506 5006</a><br />
+        Email: <a className={link} href="mailto:quepasa.hostel@gmail.com">quepasa.hostel@gmail.com</a>
+      </>
+    ),
+  },
 ]
 
 export default function Location() {
@@ -39,11 +50,11 @@ export default function Location() {
         >
           <SectionLabel>Location</SectionLabel>
           <h2 className="font-nunito font-black text-4xl md:text-5xl leading-tight mb-5">
-            Right in the heart<br />
-            <span className="text-blue">of the city</span>
+            Your home base<br />
+            <span className="text-blue">in Bohol</span>
           </h2>
           <p className="text-gray-500 text-lg leading-relaxed mb-8">
-            Steps from the best restaurants, bars, museums and public transport. The perfect base for exploring everything.
+            Close to the airport and minutes from town — the perfect base for exploring the island.
           </p>
           <ul className="flex flex-col gap-5">
             {info.map(it => (
@@ -56,7 +67,7 @@ export default function Location() {
                 </div>
                 <div>
                   <h4 className="font-extrabold mb-0.5">{it.title}</h4>
-                  <p className="text-gray-500 text-sm leading-relaxed">{it.text}</p>
+                  <div className="text-gray-500 text-sm leading-relaxed">{it.text}</div>
                 </div>
               </li>
             ))}

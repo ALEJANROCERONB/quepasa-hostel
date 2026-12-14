@@ -4,9 +4,9 @@ import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
 
 const platforms = [
-  { name: 'Hostelworld', emoji: '🌐', rating: '9.4', reviews: '1,200+', accent: '#E94087', href: 'https://www.hostelworld.com' },
-  { name: 'Booking.com',  emoji: '🏨', rating: '9.1', reviews: '850+',   accent: '#0144AF', href: 'https://www.booking.com' },
-  { name: 'Airbnb',       emoji: '🏡', rating: '4.9', reviews: '320+',   accent: '#EC6B37', href: 'https://www.airbnb.com' },
+  { name: 'Hostelworld', emoji: '🌐', detail: '⭐ 9.9 rating',             cta: 'Book now →',  accent: '#E94087', href: 'https://www.hostelworld.com' },
+  { name: 'WhatsApp',    emoji: '💬', detail: '+63 955 506 5006',          cta: 'Message us →', accent: '#5CBEBD', href: 'https://wa.me/639555065006' },
+  { name: 'Email',       emoji: '✉️', detail: 'quepasa.hostel@gmail.com', cta: 'Write us →',   accent: '#EC6B37', href: 'mailto:quepasa.hostel@gmail.com' },
 ]
 
 export default function BookCTA() {
@@ -19,7 +19,7 @@ export default function BookCTA() {
         <SectionLabel color="bg-yellow text-gray-900">Book a bed</SectionLabel>
         <h2 className="font-nunito font-black text-4xl md:text-5xl text-white mt-2 mb-4">Ready for the adventure?</h2>
         <p className="text-white/70 text-lg mb-14 max-w-lg mx-auto">
-          Choose your preferred platform. Best price guaranteed on all of them.
+          Book online or message us directly. The more the merrier!
         </p>
 
         <div className="grid md:grid-cols-3 gap-5">
@@ -38,19 +38,19 @@ export default function BookCTA() {
             >
               <span className="text-4xl">{p.emoji}</span>
               <span className="font-black text-gray-900 text-lg">{p.name}</span>
-              <span className="text-gray-400 text-sm font-semibold">⭐ {p.rating} · {p.reviews} reviews</span>
+              <span className="text-gray-400 text-sm font-semibold break-all">{p.detail}</span>
               <span
                 className="mt-1 text-white text-sm font-extrabold px-5 py-2 rounded-full"
                 style={{ background: p.accent }}
               >
-                Book now →
+                {p.cta}
               </span>
             </motion.a>
           ))}
         </div>
 
         <p className="mt-10 text-white/40 text-sm">
-          Free cancellation on most rates · Secure payment · Instant confirmation
+          Check-in 2pm · Check-out 12pm · Late/early check-in available · Free luggage deposit
         </p>
       </div>
     </section>

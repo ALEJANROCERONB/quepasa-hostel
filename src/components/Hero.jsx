@@ -1,10 +1,15 @@
 import { motion } from 'framer-motion'
 
-const badges = [
-  { icon: '⭐', text: '9.4 on Hostelworld' },
-  { icon: '🏆', text: 'Best Social Hostel 2024' },
-  { icon: '🌍', text: '50+ nationalities' },
-  { icon: '📶', text: 'Ultra-fast WiFi' },
+const ratings = [
+  { icon: '⭐', text: '9.9 Hostelworld' },
+  { icon: '⭐', text: '5.0 Google Maps reviews' },
+]
+
+const facilities = [
+  { icon: '🏋️', text: 'Gym' },
+  { icon: '🏊', text: 'Pool' },
+  { icon: '🏀', text: 'Basketball court' },
+  { icon: '🗺️', text: 'Tours' },
 ]
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } }
@@ -59,8 +64,7 @@ export default function Hero() {
 
         {/* Tagline */}
         <motion.p variants={item} className="text-white/90 font-semibold max-w-lg mb-10 leading-relaxed" style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)' }}>
-          The place where travelers become friends.<br />
-          Sleep well, meet people, live the city.
+          The more the merrier
         </motion.p>
 
         {/* CTAs */}
@@ -69,19 +73,33 @@ export default function Hero() {
             href="#booking"
             className="bg-pink text-white font-extrabold px-8 py-4 rounded-full text-lg hover:scale-105 hover:shadow-2xl transition-all"
           >
-            Book a Bed
+            Book Now!
           </a>
           <a
-            href="#rooms"
+            href="#gallery"
             className="bg-white text-blue font-extrabold px-8 py-4 rounded-full text-lg hover:scale-105 hover:shadow-2xl transition-all"
           >
-            See Rooms
+            Galleries
           </a>
         </motion.div>
 
-        {/* Badges */}
+        {/* Ratings */}
+        <motion.div variants={item} className="flex flex-wrap gap-3 justify-center mb-4">
+          {ratings.map(b => (
+            <div
+              key={b.text}
+              className="flex items-center gap-2 rounded-xl px-5 py-2.5 font-extrabold text-sm text-gray-900 shadow-lg"
+              style={{ background: '#F2BE35' }}
+            >
+              <span>{b.icon}</span>
+              {b.text}
+            </div>
+          ))}
+        </motion.div>
+
+        {/* Facilities */}
         <motion.div variants={item} className="flex flex-wrap gap-3 justify-center">
-          {badges.map(b => (
+          {facilities.map(b => (
             <div
               key={b.text}
               className="flex items-center gap-2 backdrop-blur-md border border-white/30 rounded-xl px-4 py-2.5 text-white font-bold text-sm"

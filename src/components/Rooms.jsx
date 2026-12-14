@@ -5,44 +5,27 @@ import SectionLabel from './SectionLabel'
 
 const rooms = [
   {
-    name: 'Mixed Dorm · 8 beds',
-    desc: 'The classic hostel experience. Meet travelers from every corner of the world in our most social dorm.',
+    name: 'Mixed Dorm',
+    desc: 'Spacious room with XL bunkbeds and sound-reduced insulated walls. The room has air conditioning, WiFi access, desk and chairs, and each bed has its own power outlet and reading light.',
     emoji: '🛏️',
-    badge: 'MOST POPULAR',
+    badge: 'MIXED',
     badgeColor: '#E94087',
     gradient: 'linear-gradient(135deg, #5CBEBD, #0144AF)',
-    price: '$18',
-    unit: '/ night per person',
-    priceColor: 'text-teal',
     btnColor: 'bg-teal',
-    tags: ['📶 WiFi', '🔒 Locker', '🌡️ A/C', '🚿 Shared bath'],
+    tags: ['📶 WiFi', '🔒 Locker', '🌡️ A/C', '🔌 Power outlet', '💻 Work desk'],
   },
   {
-    name: 'Female Dorm · 6 beds',
-    desc: "A women-only space with extra privacy, while keeping all the social energy of the hostel.",
+    name: 'Female Only Dorm',
+    desc: 'With an ensuite bathroom. A spacious room with XL beds and sound-reduced insulated walls. The room has air conditioning, WiFi access, desk and chairs, and each bed has its own power outlet and reading light.',
     emoji: '🛏️🛏️',
-    badge: null,
+    badge: 'FEMALE ONLY',
+    badgeColor: '#EC6B37',
     gradient: 'linear-gradient(135deg, #C3D42C, #5CBEBD)',
-    price: '$20',
-    unit: '/ night per person',
-    priceColor: 'text-lime',
-    btnColor: 'bg-lime text-gray-900',
-    tags: ['📶 WiFi', '🔒 Locker', '💄 Vanity mirror', '🚿 Shared bath'],
-  },
-  {
-    name: 'Private Double Room',
-    desc: 'Your own space with the full hostel experience. Perfect for couples or when you just need rest.',
-    emoji: '🏠',
-    badge: 'PRIVATE',
-    badgeColor: '#0144AF',
-    gradient: 'linear-gradient(135deg, #EC6B37, #F2BE35)',
-    price: '$55',
-    unit: '/ night',
-    priceColor: 'text-orange',
-    btnColor: 'bg-orange',
-    tags: ['📶 WiFi', '🚿 En-suite bath', '🌡️ A/C', '🪟 City view'],
+    btnColor: 'bg-pink',
+    tags: ['📶 WiFi', '🔒 Locker', '🌡️ A/C', '🔌 Power outlet', '💻 Work desk', '🚿 Ensuite bathroom'],
   },
 ]
+
 
 export default function Rooms() {
   const ref = useRef(null)
@@ -55,11 +38,11 @@ export default function Rooms() {
           <SectionLabel>Rooms</SectionLabel>
           <h2 className="font-nunito font-black text-4xl md:text-5xl mb-4">Find your space</h2>
           <p className="text-gray-500 text-lg max-w-lg mx-auto">
-            From shared dorms to meet people, to private rooms for when you need your own world.
+            Comfortable dorms designed for good sleep and great company.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {rooms.map((r, i) => (
             <motion.div
               key={r.name}
@@ -90,10 +73,7 @@ export default function Rooms() {
                   ))}
                 </div>
                 <div className="flex items-center justify-between pt-3 border-t-2 border-dashed border-gray-100">
-                  <div>
-                    <span className={`font-black text-xl ${r.priceColor}`}>{r.price} </span>
-                    <span className="text-gray-400 text-xs font-semibold">{r.unit}</span>
-                  </div>
+                  <span className="text-gray-400 text-xs font-semibold">Check rates &amp; availability</span>
                   <a
                     href="#booking"
                     className={`${r.btnColor} text-white text-sm font-extrabold px-4 py-2 rounded-full hover:scale-105 transition-transform`}

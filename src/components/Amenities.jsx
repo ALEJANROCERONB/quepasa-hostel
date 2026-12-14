@@ -4,14 +4,14 @@ import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
 
 const amenities = [
-  { icon: '☕', title: 'Communal Kitchen',   desc: 'Fully equipped for cooking. Free breakfast on weekends.',           bg: 'rgba(92,190,189,0.12)' },
-  { icon: '🎉', title: 'Social Lounge',      desc: 'Games room, ping pong table and chill zone.',                       bg: 'rgba(233,64,135,0.12)' },
-  { icon: '🌿', title: 'Rooftop Terrace',    desc: 'Panoramic city views. Perfect spot for sunset.',                    bg: 'rgba(195,212,44,0.12)' },
-  { icon: '📶', title: 'High-Speed WiFi',    desc: '500 Mbps fiber optic. Ideal for digital nomads.',                   bg: 'rgba(242,190,53,0.12)' },
-  { icon: '🧺', title: 'Laundry',            desc: 'Washer and dryer available. No hassle — keep going.',               bg: 'rgba(1,68,175,0.12)' },
-  { icon: '🗺️', title: 'Tours & Activities', desc: 'Daily tours. City walks, hiking, food tours and more.',             bg: 'rgba(236,107,55,0.12)' },
-  { icon: '🔒', title: '24/7 Security',      desc: 'Lockers, cameras and 24-hour reception.',                           bg: 'rgba(92,190,189,0.12)' },
-  { icon: '🚲', title: 'Bike Rental',        desc: 'Explore the city on two wheels. Routes included.',                  bg: 'rgba(195,212,44,0.12)' },
+  { icon: '🍳', title: 'Communal Kitchen',   desc: 'Fully equipped for cooking. Home meal service on demand.',             bg: 'rgba(92,190,189,0.12)' },
+  { icon: '🏀', title: 'Social Lounge',      desc: 'Gym, basketball/pickleball court and chill zone.',                     bg: 'rgba(233,64,135,0.12)' },
+  { icon: '🌅', title: 'Rooftop Terrace',    desc: 'Panoramic views. Perfect spot for sunset.',                            bg: 'rgba(195,212,44,0.12)' },
+  { icon: '📶', title: 'High-Speed WiFi',    desc: 'Gaming, streaming — ideal for digital nomads.',                        bg: 'rgba(242,190,53,0.12)' },
+  { icon: '🤿', title: 'Tours & Activities', desc: 'Scuba/freediving, island hopping, boat party, countryside tour.',      bg: 'rgba(236,107,55,0.12)' },
+  { icon: '🧺', title: 'Laundry Service',    desc: 'Wash and dry service on demand. Hanging area.',                        bg: 'rgba(1,68,175,0.12)' },
+  { icon: '🔒', title: '24/7 Security',      desc: 'Lockers, CCTV and gated property.',                                    bg: 'rgba(92,190,189,0.12)' },
+  { icon: '🛵', title: 'Motorbike Rental',   desc: 'Explore the island on two wheels. Routes included.',                   bg: 'rgba(195,212,44,0.12)' },
 ]
 
 export default function Amenities() {

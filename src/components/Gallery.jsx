@@ -14,9 +14,9 @@ const slides = [
   { label: 'Common Area',     emoji: '🛋️', gradient: 'linear-gradient(135deg, #5CBEBD 0%, #0144AF 100%)' },
   { label: 'Rooftop',         emoji: '🌅', gradient: 'linear-gradient(135deg, #F2BE35 0%, #EC6B37 100%)' },
   { label: 'Dormitory',       emoji: '🛏️', gradient: 'linear-gradient(135deg, #E94087 0%, #EC6B37 100%)' },
-  { label: 'Kitchen',         emoji: '☕', gradient: 'linear-gradient(135deg, #C3D42C 0%, #5CBEBD 100%)' },
+  { label: 'Pool',            emoji: '🏊', gradient: 'linear-gradient(135deg, #C3D42C 0%, #5CBEBD 100%)' },
   { label: 'Pub Crawl',       emoji: '🍺', gradient: 'linear-gradient(135deg, #0144AF 0%, #E94087 100%)' },
-  { label: 'Walking Tour',    emoji: '🏙️', gradient: 'linear-gradient(135deg, #EC6B37 0%, #F2BE35 100%)' },
+  { label: 'Sunset Beach',    emoji: '🏝️', gradient: 'linear-gradient(135deg, #EC6B37 0%, #F2BE35 100%)' },
 ]
 
 export default function Gallery() {

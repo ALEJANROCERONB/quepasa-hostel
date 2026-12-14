@@ -6,38 +6,37 @@ const cols = [
       { label: 'Rooms',     href: '#rooms' },
       { label: 'Amenities', href: '#amenities' },
       { label: 'Gallery',   href: '#gallery' },
-      { label: 'Events',    href: '#events' },
-      { label: 'Reviews',   href: '#reviews' },
+      { label: 'Location',  href: '#location' },
     ],
   },
   {
-    title: 'Travelers',
+    title: 'Experience',
     links: [
-      { label: 'City guide',       href: '#' },
-      { label: 'Available tours',  href: '#' },
-      { label: 'Digital nomads',   href: '#' },
-      { label: 'Groups & events',  href: '#' },
-      { label: 'Volunteering',     href: '#' },
+      { label: 'Communal dinners',   href: '#vibe' },
+      { label: 'Outdoor adventures', href: '#vibe' },
+      { label: 'Sunset beach',       href: '#vibe' },
+      { label: 'Pub crawl',          href: '#vibe' },
+      { label: 'Reviews',            href: '#reviews' },
     ],
   },
   {
-    title: 'Help',
+    title: 'Contact',
     links: [
-      { label: 'Cancellation policy', href: '#' },
-      { label: 'FAQ',                 href: '#' },
-      { label: 'Terms & conditions',  href: '#' },
-      { label: 'Privacy',             href: '#' },
-      { label: 'Contact',             href: '#booking' },
+      { label: 'Tel: +63 955 506 5006',      href: 'tel:+639555065006' },
+      { label: 'WhatsApp: +63 955 506 5006', href: 'https://wa.me/639555065006', external: true },
+      { label: 'quepasa.hostel@gmail.com',   href: 'mailto:quepasa.hostel@gmail.com' },
+      { label: 'Bohol, Philippines',         href: '#location' },
     ],
   },
 ]
 
 const socials = [
-  { icon: '📸', bg: '#E94087' },
-  { icon: '👥', bg: '#0144AF' },
-  { icon: '🐦', bg: '#5CBEBD' },
-  { icon: '▶️', bg: '#EC6B37' },
+  { icon: '💬', bg: '#5CBEBD', label: 'WhatsApp', href: 'https://wa.me/639555065006', external: true },
+  { icon: '✉️', bg: '#E94087', label: 'Email',    href: 'mailto:quepasa.hostel@gmail.com' },
+  { icon: '📞', bg: '#EC6B37', label: 'Call',     href: 'tel:+639555065006' },
 ]
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function Footer() {
   return (
@@ -53,13 +52,15 @@ export default function Footer() {
           </div>
           <span className="font-pacifico text-orange text-base block mb-4">Social Hostel</span>
           <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-            The place where travelers become friends. Building connections around the world since 2019.
+            The more the merrier. A home away from home for backpackers, digital nomads and adventurers in Bohol.
           </p>
           <div className="flex gap-2 mt-5">
             {socials.map(s => (
               <a
-                key={s.icon}
-                href="#"
+                key={s.label}
+                href={s.href}
+                aria-label={s.label}
+                {...(s.external ? ext : {})}
                 className="w-9 h-9 rounded-xl flex items-center justify-center text-base hover:scale-110 transition-transform"
                 style={{ background: s.bg }}
               >
@@ -76,7 +77,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5">
               {col.links.map(l => (
                 <li key={l.label}>
-                  <a href={l.href} className="text-gray-400 hover:text-teal text-sm transition-colors">
+                  <a href={l.href} {...(l.external ? ext : {})} className="text-gray-400 hover:text-teal text-sm transition-colors break-all">
                     {l.label}
                   </a>
                 </li>
@@ -87,7 +88,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-5xl mx-auto border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-gray-500 text-sm">
-        <span>© 2025 ¿Qué Pasa? Social Hostel. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} ¿Qué Pasa? Social Hostel. All rights reserved.</span>
         <span>
           Designed &amp; developed by{' '}
           <a

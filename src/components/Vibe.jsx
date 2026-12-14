@@ -4,12 +4,12 @@ import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
 
 const vibes = [
-  { emoji: '🍺', title: 'Pub Crawls',          desc: 'We know the best spots in the city. Join our crew on weekly bar nights and make friends from every corner of the world.' },
-  { emoji: '🍳', title: 'Communal Dinners',     desc: 'Travelers cook, everyone eats. Some of the best nights start in our kitchen with nothing but good food and good company.' },
-  { emoji: '🌅', title: 'Outdoor Adventures',   desc: 'From sunrise hikes to city bike rides — we organize outdoor activities so you can explore beyond the tourist trail.' },
-  { emoji: '🎵', title: 'Live Music Nights',    desc: 'Local artists, our rooftop terrace, and a crowd from every continent. The vibe here is impossible to replicate.' },
-  { emoji: '🎲', title: 'Game Nights',          desc: 'Board games, cards, ping pong — no Wi-Fi needed. The kind of fun that makes you forget your phone exists.' },
-  { emoji: '🏙️', title: 'Free Walking Tours',  desc: 'Our local staff share the stories the guidebooks don\'t tell. The best way to understand a city is through its people.' },
+  { emoji: '🍕', title: 'Communal Dinners',    desc: 'Pizza, tacos, BBQ — some of the best nights start in our kitchen with nothing but good food and good company.' },
+  { emoji: '🏞️', title: 'Outdoor Adventures',  desc: "From sunrise hikes to waterfall jumping, let's explore Bohol's most beautiful hidden gems together." },
+  { emoji: '🎲', title: 'Game Nights',         desc: 'Board games, cards, beer pong — no Wi-Fi needed. The kind of fun that makes you forget your phone exists.' },
+  { emoji: '🌅', title: 'Best Sunset Beach',   desc: 'Everyone together for a little sunset adventure at the beach. Enjoy the golden skies, good company and unforgettable moments as the sun sets.' },
+  { emoji: '🍿', title: 'Movie Nights',        desc: 'Wind down after a day of adventures with our cozy movie nights. Grab some popcorn, get comfortable and enjoy a good film with fellow travellers.' },
+  { emoji: '🍺', title: 'Pub Crawl',           desc: 'We know the best spots in town. Join our weekly bar night and make friends from every corner of the world.' },
 ]
 
 export default function Vibe() {

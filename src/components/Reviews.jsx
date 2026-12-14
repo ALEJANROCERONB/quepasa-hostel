@@ -19,7 +19,7 @@ export default function Reviews() {
         <div className="text-center mb-14">
           <SectionLabel>Reviews</SectionLabel>
           <h2 className="font-nunito font-black text-4xl md:text-5xl mb-2">What travelers say</h2>
-          <p className="text-gray-400 font-semibold">2,000+ reviews · Average 9.4 / 10</p>
+          <p className="text-gray-400 font-semibold">⭐ 9.9 on Hostelworld · ⭐ 5.0 on Google Maps</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
