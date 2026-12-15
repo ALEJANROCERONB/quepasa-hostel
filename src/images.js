@@ -13,6 +13,9 @@ export const images = {
   // filter automatically so it never competes with the logo colors.
   hero: '',
 
+  // Hostelworld "Customer Ratings" award shown as a sticker in the hero.
+  hostelworldBadge: '/images/hostelworld-badge-2026.png',
+
   // Photo inside the pink speech bubble behind "¿Qué Pasa?" (shown as is, no filter).
   logoBubble: '',
 

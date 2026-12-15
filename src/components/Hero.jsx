@@ -13,6 +13,9 @@ const facilities = [
   { icon: '🗺️', text: 'Tours' },
 ]
 
+const HOSTELWORLD_URL = 'https://www.hostelworld.com/pwa/hosteldetails.php/Qu-Pasa-Hostel/Panglao-Island/333889'
+const badgeAlt = 'Hostelworld Customer Ratings 2026 — Superb 9.9'
+
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } }
 const item = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } } }
 
@@ -109,6 +112,19 @@ export default function Hero() {
           </a>
         </motion.div>
 
+        {/* Hostelworld award — inline below 1280px */}
+        {images.hostelworldBadge && (
+          <motion.a
+            variants={item}
+            href={HOSTELWORLD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="xl:hidden mb-8 w-28 drop-shadow-2xl"
+          >
+            <img src={images.hostelworldBadge} alt={badgeAlt} className="w-full" />
+          </motion.a>
+        )}
+
         {/* Ratings */}
         <motion.div variants={item} className="flex flex-wrap gap-3 justify-center mb-4">
           {ratings.map(b => (
@@ -137,6 +153,24 @@ export default function Hero() {
           ))}
         </motion.div>
       </motion.div>
+
+      {/* Hostelworld award — floating sticker on desktop */}
+      {images.hostelworldBadge && (
+        <motion.a
+          href={HOSTELWORLD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={badgeAlt}
+          className="hidden xl:block absolute z-20 right-[6%] top-[22%] w-48 2xl:w-56"
+          initial={{ opacity: 0, scale: 0.5, rotate: -30 }}
+          animate={{ opacity: 1, scale: 1, rotate: 8 }}
+          whileHover={{ rotate: 0, scale: 1.06 }}
+          transition={{ type: 'spring', stiffness: 160, damping: 14, delay: 0.9 }}
+          style={{ filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.35))' }}
+        >
+          <img src={images.hostelworldBadge} alt={badgeAlt} className="w-full" />
+        </motion.a>
+      )}
 
       {/* Scroll hint */}
       <motion.div
