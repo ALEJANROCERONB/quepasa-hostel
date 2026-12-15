@@ -48,7 +48,7 @@ export default function Navbar() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="font-bold text-sm text-gray-800 hover:text-pink transition-colors"
+                className={`font-bold text-sm hover:text-pink transition-colors ${scrolled ? 'text-gray-800' : 'text-white drop-shadow'}`}
               >
                 {l.label}
               </a>
@@ -69,9 +69,9 @@ export default function Navbar() {
           onClick={() => setOpen(o => !o)}
           aria-label="Menu"
         >
-          <span className={`block w-6 h-0.5 bg-gray-800 transition-all ${open ? 'rotate-45 translate-y-2' : ''}`} />
-          <span className={`block w-6 h-0.5 bg-gray-800 transition-all ${open ? 'opacity-0' : ''}`} />
-          <span className={`block w-6 h-0.5 bg-gray-800 transition-all ${open ? '-rotate-45 -translate-y-2' : ''}`} />
+          <span className={`block w-6 h-0.5 ${scrolled || open ? 'bg-gray-800' : 'bg-white'} transition-all ${open ? 'rotate-45 translate-y-2' : ''}`} />
+          <span className={`block w-6 h-0.5 ${scrolled || open ? 'bg-gray-800' : 'bg-white'} transition-all ${open ? 'opacity-0' : ''}`} />
+          <span className={`block w-6 h-0.5 ${scrolled || open ? 'bg-gray-800' : 'bg-white'} transition-all ${open ? '-rotate-45 -translate-y-2' : ''}`} />
         </button>
       </nav>
 

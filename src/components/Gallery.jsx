@@ -39,7 +39,7 @@ export default function Gallery() {
             See the vibe
           </h2>
           <p className="text-gray-400 text-lg max-w-md mx-auto">
-            Real moments from our community. Photos coming soon — follow us for updates.
+            Real moments from our community.{!slides.some(s => s.image) && ' Photos coming soon — follow us for updates.'}
           </p>
         </motion.div>
 
