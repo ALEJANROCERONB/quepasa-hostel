@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
+import SocialLinks, { social } from './SocialLinks'
 
 const platforms = [
   { name: 'Hostelworld', emoji: '🌐', detail: '⭐ 9.9 rating',             cta: 'Book now →',  accent: '#E94087', href: 'https://www.hostelworld.com/pwa/hosteldetails.php/Qu-Pasa-Hostel/Panglao-Island/333889' },
@@ -48,6 +49,13 @@ export default function BookCTA() {
             </motion.a>
           ))}
         </div>
+
+        {(social.instagram || social.tiktok) && (
+          <div className="mt-12 flex flex-col items-center gap-3">
+            <span className="font-extrabold text-white/80">Follow the vibe</span>
+            <SocialLinks only={['instagram', 'tiktok']} size="w-12 h-12" />
+          </div>
+        )}
 
         <p className="mt-10 text-white/40 text-sm">
           Check-in 2pm · Check-out 12pm · Late/early check-in available · Free luggage deposit

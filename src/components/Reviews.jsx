@@ -51,6 +51,9 @@ const ratings = [
   },
 ]
 
+// Written guest reviews. To add one from Hostelworld, copy a line and set
+// source: 'Hostelworld' (shows a small tag). Keep the guest's words as written.
+//   { text: '"..."', author: 'Name', country: '🇩🇪 Germany', accent: '#EC6B37', source: 'Hostelworld' },
 const reviews = [
   { text: '"The best hostel I have ever stayed at. The staff is incredible, the activities are amazing and I met my best travel friends here. I would come back a thousand times!"', author: 'Sarah K.', country: '🇦🇺 Australia', accent: '#E94087' },
   { text: '"I came for 2 nights and stayed 10 days. The vibe is unique, beds are comfortable, the rooftop is incredible. If you want to meet people, this is the place."',          author: 'Marco R.', country: '🇮🇹 Italy',     accent: '#5CBEBD' },
@@ -96,7 +99,7 @@ export default function Reviews() {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mt-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
           {reviews.map((r, i) => (
             <motion.div
               key={r.author}
@@ -108,9 +111,16 @@ export default function Reviews() {
             >
               <div className="text-yellow text-lg mb-3">⭐⭐⭐⭐⭐</div>
               <p className="text-gray-600 text-sm leading-relaxed italic mb-5">{r.text}</p>
-              <div>
-                <p className="font-extrabold text-sm">{r.author}</p>
-                <p className="text-gray-400 text-xs">{r.country}</p>
+              <div className="flex items-end justify-between gap-2">
+                <div>
+                  <p className="font-extrabold text-sm">{r.author}</p>
+                  <p className="text-gray-400 text-xs">{r.country}</p>
+                </div>
+                {r.source && (
+                  <span className="text-[10px] font-extrabold uppercase tracking-wide px-2 py-1 rounded-full bg-orange/15 text-orange">
+                    via {r.source}
+                  </span>
+                )}
               </div>
             </motion.div>
           ))}

@@ -1,3 +1,5 @@
+import SocialLinks from './SocialLinks'
+
 const cols = [
   {
     title: 'Explore',
@@ -30,11 +32,6 @@ const cols = [
   },
 ]
 
-const socials = [
-  { icon: '💬', bg: '#5CBEBD', label: 'WhatsApp', href: 'https://wa.me/639555065006', external: true },
-  { icon: '✉️', bg: '#E94087', label: 'Email',    href: 'mailto:quepasa.hostel@gmail.com' },
-  { icon: '📞', bg: '#EC6B37', label: 'Call',     href: 'tel:+639555065006' },
-]
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -54,20 +51,7 @@ export default function Footer() {
           <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
             The more the merrier. A home away from home for backpackers, digital nomads and adventurers in Bohol.
           </p>
-          <div className="flex gap-2 mt-5">
-            {socials.map(s => (
-              <a
-                key={s.label}
-                href={s.href}
-                aria-label={s.label}
-                {...(s.external ? ext : {})}
-                className="w-9 h-9 rounded-xl flex items-center justify-center text-base hover:scale-110 transition-transform"
-                style={{ background: s.bg }}
-              >
-                {s.icon}
-              </a>
-            ))}
-          </div>
+          <SocialLinks className="mt-5" />
         </div>
 
         {/* Link columns */}
