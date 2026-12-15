@@ -2,14 +2,15 @@ import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
+import { images } from '../images'
 
 const vibes = [
-  { emoji: '🍕', title: 'Communal Dinners',    desc: 'Pizza, tacos, BBQ — some of the best nights start in our kitchen with nothing but good food and good company.' },
-  { emoji: '🏞️', title: 'Outdoor Adventures',  desc: "From sunrise hikes to waterfall jumping, let's explore Bohol's most beautiful hidden gems together." },
-  { emoji: '🎲', title: 'Game Nights',         desc: 'Board games, cards, beer pong — no Wi-Fi needed. The kind of fun that makes you forget your phone exists.' },
-  { emoji: '🌅', title: 'Best Sunset Beach',   desc: 'Everyone together for a little sunset adventure at the beach. Enjoy the golden skies, good company and unforgettable moments as the sun sets.' },
-  { emoji: '🍿', title: 'Movie Nights',        desc: 'Wind down after a day of adventures with our cozy movie nights. Grab some popcorn, get comfortable and enjoy a good film with fellow travellers.' },
-  { emoji: '🍺', title: 'Pub Crawl',           desc: 'We know the best spots in town. Join our weekly bar night and make friends from every corner of the world.' },
+  { emoji: '🍕', title: 'Communal Dinners', image: images.vibe.communalDinners,    desc: 'Pizza, tacos, BBQ — some of the best nights start in our kitchen with nothing but good food and good company.' },
+  { emoji: '🏞️', title: 'Outdoor Adventures', image: images.vibe.outdoorAdventures,  desc: "From sunrise hikes to waterfall jumping, let's explore Bohol's most beautiful hidden gems together." },
+  { emoji: '🎲', title: 'Game Nights', image: images.vibe.gameNights,         desc: 'Board games, cards, beer pong — no Wi-Fi needed. The kind of fun that makes you forget your phone exists.' },
+  { emoji: '🌅', title: 'Best Sunset Beach', image: images.vibe.sunsetBeach,   desc: 'Everyone together for a little sunset adventure at the beach. Enjoy the golden skies, good company and unforgettable moments as the sun sets.' },
+  { emoji: '🍿', title: 'Movie Nights', image: images.vibe.movieNights,        desc: 'Wind down after a day of adventures with our cozy movie nights. Grab some popcorn, get comfortable and enjoy a good film with fellow travellers.' },
+  { emoji: '🍺', title: 'Pub Crawl', image: images.vibe.pubCrawl,           desc: 'We know the best spots in town. Join our weekly bar night and make friends from every corner of the world.' },
 ]
 
 export default function Vibe() {
@@ -42,7 +43,11 @@ export default function Vibe() {
               className="rounded-2xl p-7 border border-white/20 backdrop-blur-sm hover:bg-white/20 transition-colors cursor-default"
               style={{ background: 'rgba(255,255,255,0.12)' }}
             >
-              <span className="text-3xl mb-3 block">{v.emoji}</span>
+              {v.image ? (
+                <img src={v.image} alt={v.title} loading="lazy" className="w-full h-44 object-cover rounded-xl mb-4" />
+              ) : (
+                <span className="text-3xl mb-3 block">{v.emoji}</span>
+              )}
               <h3 className="font-black text-lg mb-2">{v.title}</h3>
               <p className="text-white/80 text-sm leading-relaxed">{v.desc}</p>
             </motion.div>

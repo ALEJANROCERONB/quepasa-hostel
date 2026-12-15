@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
+import { images } from '../images'
 
 const features = [
   { color: '#E94087', title: 'Community',          text: 'Friendly hospitality and meeting travellers from around the world.' },
@@ -28,18 +29,20 @@ export default function About() {
           className="relative"
         >
           <div
-            className="rounded-3xl aspect-[4/3] flex items-center justify-center text-8xl shadow-2xl overflow-hidden"
+            className="relative rounded-3xl aspect-[4/3] flex items-center justify-center text-8xl shadow-2xl overflow-hidden"
             style={{ background: 'linear-gradient(135deg, #5CBEBD, #0144AF)' }}
           >
-            🏠
+            {images.about ? (
+              <img src={images.about} alt="Qué Pasa Hostel" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            ) : '🏠'}
             {/* Dot pattern overlay */}
-            <div
+            {!images.about && <div
               className="absolute inset-0 opacity-10"
               style={{
                 backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)',
                 backgroundSize: '24px 24px',
               }}
-            />
+            />}
           </div>
           {/* Floating card */}
           <div

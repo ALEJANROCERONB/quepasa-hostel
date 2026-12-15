@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { images } from '../images'
 
 const ratings = [
   { icon: '⭐', text: '9.9 Hostelworld' },
@@ -22,6 +23,24 @@ export default function Hero() {
       className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden"
       style={{ background: 'linear-gradient(135deg, #0144AF 0%, #0260d0 50%, #5CBEBD 100%)' }}
     >
+      {/* Background photo — heavily filtered + blue tint so it never competes with the logo */}
+      {images.hero && (
+        <>
+          <img
+            src={images.hero}
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+            className="absolute inset-0 w-full h-full object-cover scale-105"
+            style={{ filter: 'grayscale(65%) brightness(0.5) blur(2px)' }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(135deg, rgba(1,68,175,0.85) 0%, rgba(2,60,150,0.72) 50%, rgba(92,190,189,0.6) 100%)' }}
+          />
+        </>
+      )}
+
       {/* Blobs */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl" style={{ background: '#C3D42C' }} />
@@ -37,8 +56,15 @@ export default function Hero() {
         {/* Logo bubble */}
         <motion.div variants={item} className="mb-8">
           <div
-            className="relative inline-block px-8 py-5 rounded-3xl rounded-bl-sm shadow-2xl"
-            style={{ background: '#E94087' }}
+            className={`relative inline-block px-8 py-5 rounded-3xl rounded-bl-sm shadow-2xl ${images.logoBubble ? 'border-4 border-pink' : ''}`}
+            style={{
+              backgroundColor: '#E94087',
+              ...(images.logoBubble && {
+                backgroundImage: `url(${images.logoBubble})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }),
+            }}
           >
             <span
               className="font-nunito font-black leading-none block logo-stroke text-shadow-logo"

@@ -8,15 +8,16 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/effect-creative'
 import SectionLabel from './SectionLabel'
+import { images } from '../images'
 
-// Placeholder slides — swap src for real photos later
+// Photos come from src/images.js — empty ones show a colored placeholder
 const slides = [
-  { label: 'Common Area',     emoji: '🛋️', gradient: 'linear-gradient(135deg, #5CBEBD 0%, #0144AF 100%)' },
-  { label: 'Rooftop',         emoji: '🌅', gradient: 'linear-gradient(135deg, #F2BE35 0%, #EC6B37 100%)' },
-  { label: 'Dormitory',       emoji: '🛏️', gradient: 'linear-gradient(135deg, #E94087 0%, #EC6B37 100%)' },
-  { label: 'Pool',            emoji: '🏊', gradient: 'linear-gradient(135deg, #C3D42C 0%, #5CBEBD 100%)' },
-  { label: 'Pub Crawl',       emoji: '🍺', gradient: 'linear-gradient(135deg, #0144AF 0%, #E94087 100%)' },
-  { label: 'Sunset Beach',    emoji: '🏝️', gradient: 'linear-gradient(135deg, #EC6B37 0%, #F2BE35 100%)' },
+  { label: 'Common Area',     image: images.gallery.commonArea, emoji: '🛋️', gradient: 'linear-gradient(135deg, #5CBEBD 0%, #0144AF 100%)' },
+  { label: 'Rooftop',         image: images.gallery.rooftop, emoji: '🌅', gradient: 'linear-gradient(135deg, #F2BE35 0%, #EC6B37 100%)' },
+  { label: 'Dormitory',       image: images.gallery.dormitory, emoji: '🛏️', gradient: 'linear-gradient(135deg, #E94087 0%, #EC6B37 100%)' },
+  { label: 'Pool',            image: images.gallery.pool, emoji: '🏊', gradient: 'linear-gradient(135deg, #C3D42C 0%, #5CBEBD 100%)' },
+  { label: 'Pub Crawl',       image: images.gallery.pubCrawl, emoji: '🍺', gradient: 'linear-gradient(135deg, #0144AF 0%, #E94087 100%)' },
+  { label: 'Sunset Beach',    image: images.gallery.sunsetBeach, emoji: '🏝️', gradient: 'linear-gradient(135deg, #EC6B37 0%, #F2BE35 100%)' },
 ]
 
 export default function Gallery() {
@@ -67,12 +68,15 @@ export default function Gallery() {
           >
             {slides.map((s, i) => (
               <SwiperSlide key={s.label}>
-                {/* Placeholder — replace div with <img src="..." /> when you have real photos */}
                 <div
                   className="relative w-full flex flex-col items-center justify-center select-none"
                   style={{ height: 480, background: s.gradient }}
                 >
+                  {s.image && (
+                    <img src={s.image} alt={s.label} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                  )}
                   {/* Noise texture overlay */}
+                  {!s.image && (
                   <div
                     className="absolute inset-0 opacity-20"
                     style={{
@@ -80,13 +84,21 @@ export default function Gallery() {
                       backgroundSize: 'cover',
                     }}
                   />
-                  <span className="text-8xl mb-6 relative z-10 drop-shadow-2xl">{s.emoji}</span>
-                  <div className="relative z-10 text-center px-8">
-                    <span className="inline-block bg-white/20 backdrop-blur-md border border-white/30 text-white font-extrabold text-sm px-5 py-2 rounded-full mb-3">
-                      📸 Photo coming soon
-                    </span>
-                    <h3 className="text-white font-black text-2xl drop-shadow-lg">{s.label}</h3>
-                  </div>
+                  )}
+                  {!s.image && (
+                    <>
+                      <span className="text-8xl mb-6 relative z-10 drop-shadow-2xl">{s.emoji}</span>
+                      <div className="relative z-10 text-center px-8">
+                        <span className="inline-block bg-white/20 backdrop-blur-md border border-white/30 text-white font-extrabold text-sm px-5 py-2 rounded-full mb-3">
+                          📸 Photo coming soon
+                        </span>
+                        <h3 className="text-white font-black text-2xl drop-shadow-lg">{s.label}</h3>
+                      </div>
+                    </>
+                  )}
+                  {s.image && (
+                    <h3 className="absolute bottom-5 right-6 z-10 text-white font-black text-xl drop-shadow-lg">{s.label}</h3>
+                  )}
                   {/* Bottom gradient */}
                   <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/50 to-transparent" />
                   {/* Slide counter */}

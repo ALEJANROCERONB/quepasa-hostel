@@ -2,10 +2,12 @@ import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
+import { images } from '../images'
 
 const rooms = [
   {
     name: 'Mixed Dorm',
+    image: images.rooms.mixedDorm,
     desc: 'Spacious room with XL bunkbeds and sound-reduced insulated walls. The room has air conditioning, WiFi access, desk and chairs, and each bed has its own power outlet and reading light.',
     emoji: '🛏️',
     badge: 'MIXED',
@@ -16,6 +18,7 @@ const rooms = [
   },
   {
     name: 'Female Only Dorm',
+    image: images.rooms.femaleDorm,
     desc: 'With an ensuite bathroom. A spacious room with XL beds and sound-reduced insulated walls. The room has air conditioning, WiFi access, desk and chairs, and each bed has its own power outlet and reading light.',
     emoji: '🛏️🛏️',
     badge: 'FEMALE ONLY',
@@ -52,8 +55,10 @@ export default function Rooms() {
               className="bg-white rounded-2xl overflow-hidden shadow-md hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
             >
               {/* Image placeholder */}
-              <div className="relative h-44 flex items-center justify-center text-5xl" style={{ background: r.gradient }}>
-                {r.emoji}
+              <div className="relative h-56 flex items-center justify-center text-5xl overflow-hidden" style={{ background: r.gradient }}>
+                {r.image ? (
+                  <img src={r.image} alt={r.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                ) : r.emoji}
                 {r.badge && (
                   <span
                     className="absolute top-3 right-3 text-white text-xs font-extrabold px-3 py-1 rounded-full"
