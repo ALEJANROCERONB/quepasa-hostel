@@ -31,7 +31,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 mt-16 overflow-hidden"
+      className="relative w-full flex flex-col items-center text-center px-0 mt-20 overflow-hidden"
       style={{
         background:
           "linear-gradient(135deg, #0144AF 0%, #0260d0 50%, #5CBEBD 100%)",
@@ -42,11 +42,9 @@ export default function Hero() {
         <>
           <img
             src={heroBanner}
-            alt=""
-            aria-hidden="true"
+            alt="Qué Pasa Hostel"
             fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover
-             object-[center_center] md:object-center"
+            className="block w-full h-auto"
           />
           {/* <div
             className="absolute inset-0"
@@ -55,115 +53,12 @@ export default function Hero() {
         </>
       )}
 
-      {/* Blobs */}
-      {/* <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl" style={{ background: '#C3D42C' }} />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl" style={{ background: '#E94087' }} />
-      </div> */}
-
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
         className="relative z-10 flex flex-col items-center"
-      >
-        {/* Logo bubble */}
-        {/* <motion.div variants={item} className="mb-8">
-          <div
-            className={`relative inline-block px-8 py-5 rounded-3xl rounded-bl-sm shadow-2xl ${images.logoBubble ? 'border-4 border-pink' : ''}`}
-            style={{
-              backgroundColor: '#E94087',
-              ...(images.logoBubble && {
-                backgroundImage: `url(${images.logoBubble})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }),
-            }}
-          >
-            <span
-              className="font-nunito font-black leading-none block logo-stroke text-shadow-logo"
-              style={{
-                fontSize: 'clamp(3.5rem, 10vw, 6.5rem)',
-                color: '#F2BE35',
-                WebkitTextStroke: '3px #EC6B37',
-                textShadow: '4px 4px 0 rgba(0,0,0,0.15)',
-              }}
-            >
-              ¿Qué Pasa?
-            </span> */}
-        {/* Speech bubble tail */}
-        {/* <div
-              className="absolute -bottom-4 right-6 w-0 h-0"
-              style={{ borderLeft: '18px solid transparent', borderTop: '18px solid #E94087' }}
-            />
-          </div>
-          <span className="font-pacifico block mt-6 text-orange" style={{ fontSize: 'clamp(1.4rem, 4vw, 2.4rem)' }}>
-            Social Hostel
-          </span>
-        </motion.div> */}
-
-        {/* Tagline */}
-        {/* <motion.p variants={item} className="text-white/90 font-semibold max-w-lg mb-10 leading-relaxed" style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)' }}>
-          The more the merrier
-        </motion.p> */}
-
-        {/* CTAs */}
-        {/* <motion.div variants={item} className="flex flex-wrap gap-4 justify-center mb-14">
-          <a
-            href="#booking"
-            className="bg-pink text-white font-extrabold px-8 py-4 rounded-full text-lg hover:scale-105 hover:shadow-2xl transition-all"
-          >
-            Book Now!
-          </a>
-          <a
-            href="#gallery"
-            className="bg-white text-blue font-extrabold px-8 py-4 rounded-full text-lg hover:scale-105 hover:shadow-2xl transition-all"
-          >
-            Galleries
-          </a>
-        </motion.div> */}
-
-        {/* Hostelworld award — inline below 1280px */}
-        {/* {images.hostelworldBadge && (
-          <motion.a
-            variants={item}
-            href={HOSTELWORLD_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="xl:hidden mb-8 w-28 drop-shadow-2xl"
-          >
-            <img src={images.hostelworldBadge} alt={badgeAlt} className="w-full" />
-          </motion.a>
-        )} */}
-
-        {/* Ratings */}
-        {/* <motion.div variants={item} className="flex flex-wrap gap-3 justify-center mb-4">
-          {ratings.map(b => (
-            <div
-              key={b.text}
-              className="flex items-center gap-2 rounded-xl px-5 py-2.5 font-extrabold text-sm text-gray-900 shadow-lg"
-              style={{ background: '#F2BE35' }}
-            >
-              <span>{b.icon}</span>
-              {b.text}
-            </div>
-          ))}
-        </motion.div> */}
-
-        {/* Facilities */}
-        {/* <motion.div variants={item} className="flex flex-wrap gap-3 justify-center">
-          {facilities.map(b => (
-            <div
-              key={b.text}
-              className="flex items-center gap-2 rounded-xl px-5 py-2.5 font-extrabold text-sm text-gray-900 shadow-lg"
-              style={{ background: '#F2BE35' }}
-            >
-              <span>{b.icon}</span>
-              {b.text}
-            </div>
-          ))}
-        </motion.div> */}
-      </motion.div>
+      ></motion.div>
 
       {/* Hostelworld award — floating sticker on desktop */}
     </section>
