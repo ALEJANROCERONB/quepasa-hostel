@@ -1,30 +1,41 @@
-import { motion } from 'framer-motion'
-import { images } from '../images'
-import heroBanner from '/images/QuePasaWebsiteBanner.svg'
+import { motion } from "framer-motion";
+import { images } from "../images";
+import heroBanner from "/images/QuePasaWebsiteBanner.svg";
 
 const ratings = [
-  { icon: '⭐', text: '9.9 Hostelworld' },
-  { icon: '⭐', text: '5.0 Google Maps reviews' },
-]
+  { icon: "⭐", text: "9.9 Hostelworld" },
+  { icon: "⭐", text: "5.0 Google Maps reviews" },
+];
 
 const facilities = [
-  { icon: '🏋️', text: 'Gym' },
-  { icon: '🏊', text: 'Pool' },
-  { icon: '🏀', text: 'Basketball court' },
-  { icon: '🗺️', text: 'Tours' },
-]
+  { icon: "🏋️", text: "Gym" },
+  { icon: "🏊", text: "Pool" },
+  { icon: "🏀", text: "Basketball court" },
+  { icon: "🗺️", text: "Tours" },
+];
 
-const HOSTELWORLD_URL = 'https://www.hostelworld.com/pwa/hosteldetails.php/Qu-Pasa-Hostel/Panglao-Island/333889'
-const badgeAlt = 'Hostelworld Customer Ratings 2026 — Superb 9.9'
+const HOSTELWORLD_URL =
+  "https://www.hostelworld.com/pwa/hosteldetails.php/Qu-Pasa-Hostel/Panglao-Island/333889";
+const badgeAlt = "Hostelworld Customer Ratings 2026 — Superb 9.9";
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } }
-const item = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } } }
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12 } },
+};
+const item = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
 export default function Hero() {
   return (
     <section
       id="hero"
-className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 mt-16 overflow-hidden"      style={{ background: 'linear-gradient(135deg, #0144AF 0%, #0260d0 50%, #5CBEBD 100%)' }}
+      className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 mt-16 overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(135deg, #0144AF 0%, #0260d0 50%, #5CBEBD 100%)",
+      }}
     >
       {/* Background photo — heavily filtered + blue tint so it never competes with the logo */}
       {heroBanner && (
@@ -33,9 +44,9 @@ className="relative min-h-screen flex flex-col items-center justify-center text-
             src={heroBanner}
             alt=""
             aria-hidden="true"
-            fetchpriority="high"
-            className="absolute inset-0 w-full h-full object-cover scale-105"
-            // style={{ filter: 'grayscale(65%) brightness(0.5) blur(2px)' }}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover
+             object-[center_center] md:object-center"
           />
           {/* <div
             className="absolute inset-0"
@@ -80,8 +91,8 @@ className="relative min-h-screen flex flex-col items-center justify-center text-
             >
               ¿Qué Pasa?
             </span> */}
-            {/* Speech bubble tail */}
-            {/* <div
+        {/* Speech bubble tail */}
+        {/* <div
               className="absolute -bottom-4 right-6 w-0 h-0"
               style={{ borderLeft: '18px solid transparent', borderTop: '18px solid #E94087' }}
             />
@@ -155,7 +166,6 @@ className="relative min-h-screen flex flex-col items-center justify-center text-
       </motion.div>
 
       {/* Hostelworld award — floating sticker on desktop */}
-
     </section>
-  )
+  );
 }
