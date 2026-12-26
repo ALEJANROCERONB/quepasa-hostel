@@ -31,11 +31,8 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full flex flex-col items-center text-center px-0 mt-20 overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(135deg, #0144AF 0%, #0260d0 50%, #5CBEBD 100%)",
-      }}
+      className="relative w-full flex flex-col items-center text-center px-0 pt-20 overflow-hidden"
+      style={{ backgroundColor: "#C3D42C" }}
     >
       {/* Background photo — heavily filtered + blue tint so it never competes with the logo */}
       {heroBanner && (

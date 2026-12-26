@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      <nav className="relative w-full h-20 flex items-center justify-between bg-lime shadow-lg px-5 md:px-10">
+      <nav className="relative w-full h-20 flex items-center justify-between bg-lime  md:px-10">
 
         {/* LEFT: HAMBURGER MENU */}
         <div className="relative">
