@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { images } from "../images";
-import heroBanner from "/images/QuePasaWebsiteBanner.svg";
+import heroBanner from "/images/QuePasaWebsiteBanner.png";
 
 const ratings = [
   { icon: "⭐", text: "9.9 Hostelworld" },
