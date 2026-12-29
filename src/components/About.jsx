@@ -47,10 +47,10 @@ export default function About() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <h2 className="font-nunito font-black text-4xl md:text-5xl leading-tight mb-6">
+          <h2 className="font-nunito text-pink text-4xl md:text-5xl leading-tight mb-6">
             More than just a place to stay,
             <br />
-            <span className="text-pink">a home away from home</span>
+            <span className="text-yellow">a home away from home</span>
           </h2>
 
           <p className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
