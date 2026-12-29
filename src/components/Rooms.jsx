@@ -35,8 +35,33 @@ export default function Rooms() {
   const inView = useInView(ref, { once: true, margin: '-60px' })
 
   return (
-    <section id="rooms" className="py-24 px-6 bg-gray-50" ref={ref}>
-      <div className="max-w-5xl mx-auto">
+    <section
+  id="rooms"
+  className="relative overflow-hidden pt-64 pb-24 px-6 bg-white"
+  ref={ref}
+>
+  {/* Decorative top wave */}
+  <div className="absolute top-0 left-0 w-full pointer-events-none">
+    <svg
+      viewBox="0 0 1440 190"
+      preserveAspectRatio="none"
+      className="w-full h-[150px] md:h-[190px]"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M0 0 H1440 V25 C1320 50 1260 95 1130 120 C1000 150 940 145 850 75 C760 5 680 20 560 55 C400 100 290 155 180 145 C100 140 40 110 0 85 Z"
+        fill="#FFB52B"
+      />
+
+      <path
+        d="M0 85 C100 140 100 155 180 160 C290 170 400 115 560 70 C680 35 760 20 850 90 C940 160 1000 165 1130 135 C1260 110 1320 65 1440 40"
+        fill="none"
+        stroke="#E94087"
+        strokeWidth="25"
+      />
+    </svg>
+  </div>
+      <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-14">
           <SectionLabel>Rooms</SectionLabel>
           <h2 className="font-nunito font-black text-4xl md:text-5xl mb-4">Find your space</h2>
