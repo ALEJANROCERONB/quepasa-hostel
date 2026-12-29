@@ -85,7 +85,7 @@ export default function About() {
 
               {/* Floating information card */}
               <div
-                className="absolute -bottom-14 left-3 right-3 min-h-[220px] rounded-2xl p-5 text-center shadow-xl flex flex-col items-center justify-center"
+                className="absolute -bottom-14 left-3 right-3 min-h-[220px] rounded-2xl p-4 text-center shadow-xl flex flex-col items-center justify-center"
                 style={{ backgroundColor: feature.color }}
               >
                 {/* Icon */}
