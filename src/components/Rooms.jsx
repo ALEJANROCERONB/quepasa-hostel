@@ -13,7 +13,8 @@ const rooms = [
     badge: "MIXED",
     badgeColor: "#E94087",
     gradient: "linear-gradient(135deg, #5CBEBD, #0144AF)",
-    btnColor: "bg-teal",
+    descriptionColor: "#FFB52B",
+    btnColor: "bg-pink",
   },
   {
     name: "Female Only Dorm",
@@ -23,7 +24,8 @@ const rooms = [
     badge: "FEMALE ONLY",
     badgeColor: "#EC6B37",
     gradient: "linear-gradient(135deg, #C3D42C, #5CBEBD)",
-    btnColor: "bg-pink",
+    descriptionColor: "#E94087",
+    btnColor: "bg-yellow",
   },
 ];
 
@@ -116,22 +118,17 @@ export default function Rooms() {
                 ) : (
                   r.emoji
                 )}
-                {r.badge && (
-                  <span
-                    className="absolute top-3 right-3 text-white text-xs font-extrabold px-3 py-1 rounded-full"
-                    style={{ background: r.badgeColor }}
-                  >
-                    {r.badge}
-                  </span>
-                )}
+                
               </div>
 
-              <div className="p-5">
-                <p className="text-gray-500 text-sm leading-relaxed mb-3">
+              <div
+                className="p-5 flex flex-col"
+                style={{ backgroundColor: r.descriptionColor }}
+              >
+                <p className="text-white text-sm leading-relaxed mb-3">
                   {r.desc}
                 </p>
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                </div>
+                <div className="flex flex-wrap gap-1.5 mb-4"></div>
                 <div className="flex items-center justify-center pt-3 border-t-2 border-dashed border-gray-100">
                   <a
                     href="#booking"
