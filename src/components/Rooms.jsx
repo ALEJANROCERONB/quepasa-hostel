@@ -93,11 +93,10 @@ export default function Rooms() {
       </div>
       <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-14">
-          <SectionLabel>Rooms</SectionLabel>
-          <h2 className="font-nunito font-black text-4xl md:text-5xl mb-4">
+          <h2 className="font-nunito text-pink text-4xl md:text-5xl mb-4">
             Find your space
           </h2>
-          <p className="text-gray-500 text-lg max-w-lg mx-auto">
+          <p className="text-black text-lg max-w-lg mx-auto">
             Comfortable dorms designed for good sleep and great company.
           </p>
         </div>
@@ -137,24 +136,12 @@ export default function Rooms() {
               </div>
 
               <div className="p-5">
-                <h3 className="font-black text-lg mb-1">{r.name}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed mb-3">
                   {r.desc}
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-4">
-                  {r.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="bg-gray-100 rounded-lg px-2 py-0.5 text-xs font-bold text-gray-600"
-                    >
-                      {t}
-                    </span>
-                  ))}
                 </div>
-                <div className="flex items-center justify-between pt-3 border-t-2 border-dashed border-gray-100">
-                  <span className="text-gray-400 text-xs font-semibold">
-                    Check rates &amp; availability
-                  </span>
+                <div className="flex items-center justify-center pt-3 border-t-2 border-dashed border-gray-100">
                   <a
                     href="#booking"
                     className={`${r.btnColor} text-white text-sm font-extrabold px-4 py-2 rounded-full hover:scale-105 transition-transform`}
