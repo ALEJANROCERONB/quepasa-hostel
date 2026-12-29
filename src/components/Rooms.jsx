@@ -14,7 +14,6 @@ const rooms = [
     badgeColor: "#E94087",
     gradient: "linear-gradient(135deg, #5CBEBD, #0144AF)",
     btnColor: "bg-teal",
-    tags: ["📶 WiFi", "🔒 Locker", "🌡️ A/C", "🔌 Power outlet", "💻 Work desk"],
   },
   {
     name: "Female Only Dorm",
@@ -25,14 +24,6 @@ const rooms = [
     badgeColor: "#EC6B37",
     gradient: "linear-gradient(135deg, #C3D42C, #5CBEBD)",
     btnColor: "bg-pink",
-    tags: [
-      "📶 WiFi",
-      "🔒 Locker",
-      "🌡️ A/C",
-      "🔌 Power outlet",
-      "💻 Work desk",
-      "🚿 Ensuite bathroom",
-    ],
   },
 ];
 
