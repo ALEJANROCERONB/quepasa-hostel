@@ -1,5 +1,14 @@
 import SocialLinks from './SocialLinks'
 
+const MAP_EMBED = 'https://www.google.com/maps?q=Qu%C3%A9+Pasa+Hostel,+Danao,+Panglao&z=16&output=embed'
+const MAP_LINK  = 'https://www.google.com/maps/search/?api=1&query=Qu%C3%A9+Pasa+Hostel&query_place_id=ChIJhS6WnSWtqzMR9vZkj5Hw1FQ'
+
+const info = [
+  { icon: '📍', title: 'Address',        text: 'Purok 6, Danao, Panglao, 6339 Bohol, Philippines', link: { label: 'Get directions →', href: MAP_LINK } },
+  { icon: '🛺', title: 'Getting here',   text: '15 min to the airport by bus or tuktuk · 4 min ride to the town center' },
+  { icon: '🕐', title: 'Check-in / Out', text: 'Check-in: 2pm · Check-out: 12pm · Late/early check-in available · Free luggage deposit' },
+]
+
 const cols = [
   {
     title: 'Explore',
@@ -27,7 +36,6 @@ const cols = [
       { label: 'Tel: +63 955 506 5006',      href: 'tel:+639555065006' },
       { label: 'WhatsApp: +63 955 506 5006', href: 'https://wa.me/639555065006', external: true },
       { label: 'quepasa.hostel@gmail.com',   href: 'mailto:quepasa.hostel@gmail.com' },
-      { label: 'Danao, Panglao, Bohol',      href: '#location' },
     ],
   },
 ]
@@ -38,6 +46,47 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' }
 export default function Footer() {
   return (
     <footer className="bg-gray-950 text-white pt-16 pb-8 px-6">
+      {/* Location */}
+      <div
+        id="location"
+        className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center pb-12 mb-12 border-b border-gray-800 scroll-mt-32"
+      >
+        <div className="relative rounded-3xl aspect-[4/3] overflow-hidden bg-gray-800">
+          <iframe
+            title="Qué Pasa Hostel on Google Maps"
+            src={MAP_EMBED}
+            className="absolute inset-0 w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+
+        <div>
+          <h2 className="font-nunito font-black text-3xl md:text-4xl leading-tight mb-6">
+            Your home base <span className="text-teal">in Bohol</span>
+          </h2>
+          <ul className="flex flex-col gap-5">
+            {info.map(it => (
+              <li key={it.title} className="flex items-start gap-4">
+                <span className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-xl flex-shrink-0">
+                  {it.icon}
+                </span>
+                <div>
+                  <h4 className="font-extrabold mb-0.5">{it.title}</h4>
+                  <p className="text-gray-400 text-sm leading-relaxed">{it.text}</p>
+                  {it.link && (
+                    <a href={it.link.href} {...ext} className="text-sm font-bold text-teal hover:text-pink transition-colors">
+                      {it.link.label}
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
       <div className="max-w-5xl mx-auto grid md:grid-cols-4 gap-12 mb-12">
         {/* Brand */}
         <div className="md:col-span-1">

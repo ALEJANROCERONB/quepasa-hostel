@@ -5,7 +5,6 @@ import Rooms from './components/Rooms'
 import Amenities from './components/Amenities'
 import Vibe from './components/Vibe'
 import Gallery from './components/Gallery'
-import Location from './components/Location'
 import Reviews from './components/Reviews'
 import BookCTA from './components/BookCTA'
 import Footer from './components/Footer'
@@ -23,7 +22,6 @@ export default function App() {
         <Amenities />
         <Vibe />
         <Gallery />
-        <Location />
         <Reviews />
         <BookCTA />
       </main>

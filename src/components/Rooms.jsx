@@ -8,6 +8,8 @@ const rooms = [
   {
     name: "Mixed Dorm",
     image: images.rooms.mixedDorm,
+    sticker: "/images/icons/mix.png",
+    stickerPosition: "-left-9 md:-left-14",
     desc: "Spacious room with XL bunkbeds and sound-reduced insulated walls. The room has air conditioning, WiFi access, desk and chairs, and each bed has its own power outlet and reading light.",
     emoji: "🛏️",
     badge: "MIXED",
@@ -19,6 +21,8 @@ const rooms = [
   {
     name: "Female Only Dorm",
     image: images.rooms.femaleDorm,
+    sticker: "/images/icons/girls.png",
+    stickerPosition: "-right-9 md:-right-14",
     imagePosition: "50% 62%", // portrait photo: keep the face in frame
     desc: "With an ensuite bathroom. A spacious room with XL beds and sound-reduced insulated walls. The room has air conditioning, WiFi access, desk and chairs, and each bed has its own power outlet and reading light.",
     emoji: "🛏️🛏️",
@@ -95,18 +99,25 @@ export default function Rooms() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-16 md:gap-6 max-w-4xl mx-auto">
           {rooms.map((r, i) => (
             <motion.div
               key={r.name}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="bg-white rounded-2xl overflow-hidden shadow-md hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
+              className="relative bg-white rounded-2xl shadow-md hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
             >
+              {/* Sticker overlapping the card's top corner */}
+              <img
+                src={r.sticker}
+                alt=""
+                className={`absolute -top-14 md:-top-16 ${r.stickerPosition} z-10 w-48 md:w-60 max-w-none pointer-events-none`}
+              />
+
               {/* Image placeholder */}
               <div
-                className="relative h-56 flex items-center justify-center text-5xl overflow-hidden"
+                className="relative h-56 flex items-center justify-center text-5xl overflow-hidden rounded-t-2xl"
                 style={{ background: r.gradient }}
               >
                 {r.image ? (
@@ -124,7 +135,7 @@ export default function Rooms() {
               </div>
 
               <div
-                className="p-5 flex flex-col"
+                className="p-5 flex flex-col rounded-b-2xl"
                 style={{ backgroundColor: r.descriptionColor }}
               >
                 <p className="text-white text-sm leading-relaxed mb-3">

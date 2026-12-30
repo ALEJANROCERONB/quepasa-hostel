@@ -1,32 +1,7 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import SectionLabel from './SectionLabel'
-
-// Live Google reviews via Trustindex (free). Paste the widget ID from
-// Trustindex's install code here: <script src="https://cdn.trustindex.io/loader.js?THIS_PART">
-// While it is empty, nothing is shown below the rating cards.
-const TRUSTINDEX_WIDGET_ID = '7620a72875d878761f16bb3d4d2'
-
-function LiveReviews() {
-  const ref = useRef(null)
-
-  useEffect(() => {
-    const box = ref.current
-    // Insert the loader only once: the widget replaces the script with its own
-    // markup, and removing it (e.g. React StrictMode's double mount) breaks it.
-    if (!TRUSTINDEX_WIDGET_ID || !box || box.dataset.loaded) return
-    box.dataset.loaded = 'true'
-    const script = document.createElement('script')
-    script.src = `https://cdn.trustindex.io/loader.js?${TRUSTINDEX_WIDGET_ID}`
-    script.defer = true
-    script.async = true
-    box.appendChild(script)
-  }, [])
-
-  if (!TRUSTINDEX_WIDGET_ID) return null
-  return <div ref={ref} className="mt-14" />
-}
 
 const ratings = [
   {
@@ -125,8 +100,6 @@ export default function Reviews() {
             </motion.div>
           ))}
         </div>
-
-        <LiveReviews />
       </div>
     </section>
   )
