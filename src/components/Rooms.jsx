@@ -19,6 +19,7 @@ const rooms = [
   {
     name: "Female Only Dorm",
     image: images.rooms.femaleDorm,
+    imagePosition: "50% 62%", // portrait photo: keep the face in frame
     desc: "With an ensuite bathroom. A spacious room with XL beds and sound-reduced insulated walls. The room has air conditioning, WiFi access, desk and chairs, and each bed has its own power outlet and reading light.",
     emoji: "🛏️🛏️",
     badge: "FEMALE ONLY",
@@ -114,6 +115,7 @@ export default function Rooms() {
                     alt={r.name}
                     loading="lazy"
                     className="absolute inset-0 w-full h-full object-cover"
+                    style={{ objectPosition: r.imagePosition }}
                   />
                 ) : (
                   r.emoji

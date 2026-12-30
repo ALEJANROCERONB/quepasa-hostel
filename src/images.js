@@ -24,8 +24,8 @@ export const images = {
 
   // Room cards.
   rooms: {
-    mixedDorm: '',
-    femaleDorm: '',
+    mixedDorm: '/images/photoshoot/mixed.jpg',
+    femaleDorm: '/images/photoshoot/girls.jpg',
   },
 
   // "Life at ¿Qué Pasa?" cards (photo on top of each card).
