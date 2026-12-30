@@ -2,34 +2,35 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 
+// "\n" in text marks the line breaks used on wide screens.
 const features = [
   {
-    color: "#F2BE35",
+    color: "#FFB52B",
     image: "/images/photoshoot/lollipops.jpg",
     icon: "/images/icons/social.png",
-    title: "COMMUNITY",
-    text: "Friendly hospitality and meeting travellers from around the world.",
+    title: "COMMUNITY:",
+    text: "Friendly hospitality and\nmeeting travellers from\naround the world.",
   },
   {
     color: "#E94087",
     image: "/images/photoshoot/active.jpg",
     icon: "/images/icons/active.png",
-    title: "ACTIVE LIFESTYLE",
-    text: "Gym, basketball court and Ninja-style fitness course.",
+    title: "ACTIVE LIFESTYLE:",
+    text: "Gym, basketball court and\nNinja-style fitness course.",
   },
   {
-    color: "#0144AF",
+    color: "#5CBEBD",
     image: "/images/photoshoot/tours.jpg",
     icon: "/images/icons/tours.png",
-    title: "TOURS & ACTIVITIES",
-    text: "Island hopping, boat party, countryside tour, all available.",
+    title: "TOURS & ACTIVITIES:",
+    text: "Island hopping,\nboat party, countryside\ntour, all available.",
   },
   {
     color: "#C3D42C",
     image: "/images/photoshoot/work.jpg",
     icon: "/images/icons/work.png",
-    title: "WORK AND TRAVEL",
-    text: "Coworking spaces and fast Wi-Fi.",
+    title: "WORK AND TRAVEL:",
+    text: "Coworking spaces\nand fast Wi-Fi.",
   },
 ];
 
@@ -40,96 +41,78 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-14 md:py-24 px-4 md:px-6 bg-white"
+      className="scroll-mt-12 md:scroll-mt-4 py-14 md:py-24 px-4 md:px-[2vw] bg-white font-dm"
       ref={ref}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-[1768px] mx-auto">
 
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          className="text-center mb-10 md:mb-16"
+          className="text-center mb-10 md:mb-12"
         >
-          <h2 className="font-nunito text-pink text-3xl sm:text-4xl md:text-5xl leading-tight mb-4 md:mb-6">
+          <h2 className="font-lilita uppercase text-pink text-[clamp(2rem,4.2vw,4.9rem)] leading-[0.95] mb-5 md:mb-[2.2vw]">
             More than just a place to stay,
             <br />
-            <span className="text-yellow">
+            <span className="text-[#FFB52B]">
               a home away from home
             </span>
           </h2>
 
-          <p className="text-gray-500 text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
-            We're the Utopia where backpackers, digital nomads and adventurers
+          <p className="text-black font-semibold text-[clamp(1.125rem,1.4vw,1.625rem)] leading-[1.1] text-balance">
+            We're the Utopia where backpackers, digital nomads and adventurers{" "}
+            <br className="hidden md:block" />
             from all over the world share stories, laughs and memories.
           </p>
         </motion.div>
 
         {/* Feature cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-20 md:gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-[2.9vw]">
 
           {features.map((feature, index) => (
+            // Sizes in cqw are relative to the card width, so cards keep their proportions
             <motion.div
               key={feature.title}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.12 }}
-              className="relative pb-12 md:pb-16"
+              className="flex flex-col [container-type:inline-size]"
             >
 
               {/* Background image */}
-              <div className="relative aspect-square rounded-2xl md:rounded-3xl overflow-hidden bg-gray-100">
-                {feature.image ? (
+              <div className="aspect-square rounded-2xl md:rounded-3xl overflow-hidden bg-gray-200">
+                {feature.image && (
                   <img
                     src={feature.image}
-                    alt={feature.title}
+                    alt=""
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
-                ) : (
-                  <div className="w-full h-full bg-gray-200" />
                 )}
               </div>
 
-              {/* Floating information card */}
+              {/* Information panel overlapping the photo */}
               <div
-                className="
-                  absolute
-                  -bottom-10 md:-bottom-14
-                  left-1 right-1 md:left-3 md:right-3
-                  min-h-[170px] md:min-h-[220px]
-                  rounded-xl md:rounded-2xl
-                  p-2.5 md:p-4
-                  text-center shadow-xl
-                  flex flex-col items-center justify-center
-                "
+                className="relative flex-1 w-[88%] mx-auto -mt-[31.5%] min-h-[77cqw] rounded-[12.5cqw] px-[2cqw] pt-[7cqw] pb-[9cqw] text-center text-white"
                 style={{ backgroundColor: feature.color }}
               >
+                {feature.icon && (
+                  <img
+                    src={feature.icon}
+                    alt=""
+                    className="w-[30cqw] mx-auto mb-[6cqw]"
+                  />
+                )}
 
-                {/* Icon */}
-                <div className="flex justify-center mb-1.5 md:mb-3">
-                  {feature.icon ? (
-                    <img
-                      src={feature.icon}
-                      alt=""
-                      className="w-12 h-12 md:w-20 md:h-20 object-contain"
-                    />
-                  ) : (
-                    <div className="w-10 h-10" />
-                  )}
-                </div>
-
-                {/* Title */}
-                <h3 className="font-nunito font-black text-xs sm:text-sm md:text-lg mb-1 md:mb-2 text-white leading-tight">
+                <h3 className="font-bold text-[8cqw] leading-none mb-[7cqw]">
                   {feature.title}
                 </h3>
 
-                {/* Description */}
-                <p className="font-nunito font-bold text-[10px] sm:text-xs md:text-sm leading-snug md:leading-relaxed text-white">
+                <p className="font-semibold text-[max(0.75rem,5.2cqw)] leading-[1.12] text-balance lg:whitespace-pre-line">
                   {feature.text}
                 </p>
-
               </div>
             </motion.div>
           ))}

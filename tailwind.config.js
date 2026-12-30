@@ -13,6 +13,8 @@ export default {
       },
       fontFamily: {
         nunito:  ['Nunito', 'sans-serif'],
+        lilita:  ['"Lilita One"', 'sans-serif'],
+        dm:      ['"DM Sans"', 'sans-serif'],
         pacifico: ['Pacifico', 'cursive'],
       },
     },

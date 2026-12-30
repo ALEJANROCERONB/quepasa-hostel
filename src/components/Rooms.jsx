@@ -9,7 +9,7 @@ const rooms = [
     name: "Mixed Dorm",
     image: images.rooms.mixedDorm,
     sticker: "/images/icons/mix.png",
-    stickerPosition: "-left-9 md:-left-14",
+    stickerPosition: "w-[60%] -left-[11%] md:w-[71%] md:-left-[17.5%]",
     desc: "Spacious room with XL bunkbeds and sound-reduced insulated walls. The room has air conditioning, WiFi access, desk and chairs, and each bed has its own power outlet and reading light.",
     emoji: "🛏️",
     badge: "MIXED",
@@ -22,7 +22,7 @@ const rooms = [
     name: "Female Only Dorm",
     image: images.rooms.femaleDorm,
     sticker: "/images/icons/girls.png",
-    stickerPosition: "-right-9 md:-right-14",
+    stickerPosition: "w-[62%] -right-[12%] md:w-[77%] md:-right-[21.5%]",
     imagePosition: "50% 62%", // portrait photo: keep the face in frame
     desc: "With an ensuite bathroom. A spacious room with XL beds and sound-reduced insulated walls. The room has air conditioning, WiFi access, desk and chairs, and each bed has its own power outlet and reading light.",
     emoji: "🛏️🛏️",
@@ -30,7 +30,7 @@ const rooms = [
     badgeColor: "#EC6B37",
     gradient: "linear-gradient(135deg, #C3D42C, #5CBEBD)",
     descriptionColor: "#E94087",
-    btnColor: "bg-yellow",
+    btnColor: "bg-[#FFB52B]",
   },
 ];
 
@@ -89,35 +89,37 @@ export default function Rooms() {
           />
         </svg>
       </div>
-      <div className="max-w-5xl mx-auto relative z-10">
-        <div className="text-center mb-14">
-          <h2 className="font-nunito text-pink text-4xl md:text-5xl mb-4">
-            Find your space
+      <div className="w-full md:w-[84vw] max-w-[1588px] mx-auto relative z-10 font-dm">
+        <div className="text-center mb-24 lg:mb-[5.6vw] 2xl:mb-[105px]">
+          <h2 className="font-lilita uppercase text-pink text-[clamp(2.5rem,4.2vw,4.9rem)] leading-none mb-1">
+            Find your <span className="text-[#FFB52B]">space</span>
           </h2>
-          <p className="text-black text-lg max-w-lg mx-auto">
-            Comfortable dorms designed for good sleep and great company.
+          <p className="text-black font-semibold text-[clamp(1.125rem,1.35vw,1.6rem)] leading-[1.12]">
+            Comfortable dorms designed
+            <br />
+            for good sleep and great company.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-16 md:gap-6 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-24 md:gap-[5.4%]">
           {rooms.map((r, i) => (
             <motion.div
               key={r.name}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="relative bg-white rounded-2xl shadow-md hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
+              className="relative flex flex-col"
             >
               {/* Sticker overlapping the card's top corner */}
               <img
                 src={r.sticker}
                 alt=""
-                className={`absolute -top-14 md:-top-16 ${r.stickerPosition} z-10 w-48 md:w-60 max-w-none pointer-events-none`}
+                className={`absolute top-0 -translate-y-[62%] ${r.stickerPosition} z-10 max-w-none pointer-events-none`}
               />
 
-              {/* Image placeholder */}
+              {/* Photo (the color panel below overlaps its bottom edge) */}
               <div
-                className="relative h-56 flex items-center justify-center text-5xl overflow-hidden rounded-t-2xl"
+                className="relative aspect-[752/400] flex items-center justify-center text-5xl overflow-hidden rounded-t-3xl"
                 style={{ background: r.gradient }}
               >
                 {r.image ? (
@@ -131,25 +133,21 @@ export default function Rooms() {
                 ) : (
                   r.emoji
                 )}
-                
               </div>
 
               <div
-                className="p-5 flex flex-col rounded-b-2xl"
+                className="relative flex-1 flex flex-col items-center text-center -mt-8 xl:-mt-12 rounded-[2rem] xl:rounded-[3rem] px-6 xl:px-12 pt-7 xl:pt-8 pb-7"
                 style={{ backgroundColor: r.descriptionColor }}
               >
-                <p className="text-white text-sm leading-relaxed mb-3">
+                <p className="text-white font-semibold text-[clamp(1rem,1.15vw,1.35rem)] leading-[1.15] mb-6">
                   {r.desc}
                 </p>
-                <div className="flex flex-wrap gap-1.5 mb-4"></div>
-                <div className="flex items-center justify-center pt-3 border-t-2 border-dashed border-gray-100">
-                  <a
-                    href="#booking"
-                    className={`${r.btnColor} text-white text-sm font-extrabold px-4 py-2 rounded-full hover:scale-105 transition-transform`}
-                  >
-                    Book
-                  </a>
-                </div>
+                <a
+                  href="#booking"
+                  className={`${r.btnColor} mt-auto text-white uppercase font-semibold text-[clamp(1rem,1.15vw,1.35rem)] leading-none px-5 py-4 rounded-full hover:scale-105 transition-transform`}
+                >
+                  Book now
+                </a>
               </div>
             </motion.div>
           ))}
