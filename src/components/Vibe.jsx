@@ -26,7 +26,7 @@ export default function Vibe() {
     >
       <div className="max-w-5xl mx-auto">
         <SectionLabel color="bg-white text-pink">The Social Experience</SectionLabel>
-        <h2 className="font-nunito font-black text-4xl md:text-5xl text-white mt-1 mb-3">
+        <h2 className="font-title text-4xl md:text-5xl text-white mt-1 mb-3">
           Life at ¿Qué Pasa?
         </h2>
         <p className="text-white/80 text-lg max-w-lg mx-auto mb-14">

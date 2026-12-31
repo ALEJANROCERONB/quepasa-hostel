@@ -63,7 +63,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="font-nunito font-black text-3xl md:text-4xl leading-tight mb-6">
+          <h2 className="font-title text-3xl md:text-4xl leading-tight mb-6">
             Your home base <span className="text-teal">in Bohol</span>
           </h2>
           <ul className="flex flex-col gap-5">

@@ -18,7 +18,7 @@ export default function BookCTA() {
     <section id="booking" className="py-24 px-6 text-white text-center" style={{ background: '#0144AF' }} ref={ref}>
       <div className="max-w-3xl mx-auto">
         <SectionLabel color="bg-yellow text-gray-900">Book a bed</SectionLabel>
-        <h2 className="font-nunito font-black text-4xl md:text-5xl text-white mt-2 mb-4">Ready for the adventure?</h2>
+        <h2 className="font-title text-4xl md:text-5xl text-white mt-2 mb-4">Ready for the adventure?</h2>
         <p className="text-white/70 text-lg mb-14 max-w-lg mx-auto">
           Book online or message us directly. The more the merrier!
         </p>

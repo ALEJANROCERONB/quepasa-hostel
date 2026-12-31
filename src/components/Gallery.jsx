@@ -35,7 +35,7 @@ export default function Gallery() {
           className="text-center mb-12"
         >
           <SectionLabel color="bg-pink text-white">Gallery</SectionLabel>
-          <h2 className="font-nunito font-black text-4xl md:text-5xl text-white mt-1 mb-3">
+          <h2 className="font-title text-4xl md:text-5xl text-white mt-1 mb-3">
             See the vibe
           </h2>
           <p className="text-gray-400 text-lg max-w-md mx-auto">

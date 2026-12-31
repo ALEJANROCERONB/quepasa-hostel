@@ -23,7 +23,7 @@ export default function Amenities() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-14">
           <SectionLabel>What's included</SectionLabel>
-          <h2 className="font-nunito font-black text-4xl md:text-5xl mb-4">Everything you need</h2>
+          <h2 className="font-title text-4xl md:text-5xl mb-4">Everything you need</h2>
           <p className="text-gray-500 text-lg max-w-md mx-auto">Comforts designed to make your stay unforgettable.</p>
         </div>
 

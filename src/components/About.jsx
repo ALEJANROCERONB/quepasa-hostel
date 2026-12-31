@@ -53,7 +53,7 @@ export default function About() {
           transition={{ duration: 0.7 }}
           className="text-center mb-10 md:mb-12"
         >
-          <h2 className="font-lilita uppercase text-pink text-[clamp(2rem,4.2vw,4.9rem)] leading-[0.95] mb-5 md:mb-[2.2vw]">
+          <h2 className="font-title uppercase text-pink text-[clamp(2rem,4.65vw,5.375rem)] leading-[0.86] mb-5 md:mb-[2.2vw]">
             More than just a place to stay,
             <br />
             <span className="text-[#FFB52B]">

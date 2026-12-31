@@ -91,7 +91,7 @@ export default function Rooms() {
       </div>
       <div className="w-full md:w-[84vw] max-w-[1588px] mx-auto relative z-10 font-dm">
         <div className="text-center mb-24 lg:mb-[5.6vw] 2xl:mb-[105px]">
-          <h2 className="font-lilita uppercase text-pink text-[clamp(2.5rem,4.2vw,4.9rem)] leading-none mb-1">
+          <h2 className="font-title uppercase text-pink text-[clamp(2.5rem,4.55vw,5.375rem)] leading-[0.9] mb-1">
             Find your <span className="text-[#FFB52B]">space</span>
           </h2>
           <p className="text-black font-semibold text-[clamp(1.125rem,1.35vw,1.6rem)] leading-[1.12]">

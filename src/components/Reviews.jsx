@@ -44,7 +44,7 @@ export default function Reviews() {
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-14">
           <SectionLabel>Reviews</SectionLabel>
-          <h2 className="font-nunito font-black text-4xl md:text-5xl mb-2">Loved by travelers</h2>
+          <h2 className="font-title text-4xl md:text-5xl mb-2">Loved by travelers</h2>
           <p className="text-gray-400 font-semibold">Don't take our word for it — see what our guests say.</p>
         </div>
 
