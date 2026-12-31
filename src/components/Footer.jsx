@@ -45,7 +45,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-950 text-white pt-16 pb-8 px-6">
+    <footer className="bg-gray-950 text-white pt-16 pb-24 px-6">
       {/* Location */}
       <div
         id="location"
