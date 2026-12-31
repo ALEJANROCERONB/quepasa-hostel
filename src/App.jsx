@@ -9,6 +9,7 @@ import Reviews from './components/Reviews'
 import BookCTA from './components/BookCTA'
 import Footer from './components/Footer'
 import ColorStripe from './components/ColorStripe'
+import WhatsAppButton from './components/WhatsAppButton'
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
       </main>
       <Footer />
       <ColorStripe reverse />
+      <WhatsAppButton />
     </>
   )
 }
